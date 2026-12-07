@@ -1,0 +1,405 @@
+[
+  {
+    "id": "FS_C01",
+    "few_shot_type": "count_persons_by_city",
+    "question_type": "count",
+    "question": "How many persons live in households located in Casablanca?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which households are located in Casablanca?",
+        "entities": [
+          "Casablanca"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "COUNT how many distinct persons are members of these households.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target ihouse:isMemberOfHousehold ?h1 .\n  ?h1 icontact:hasAddress ?h2 .\n  ?h2 icontact:hasCity covid:Casablanca .\n}",
+    "answer": 196,
+    "num_hops": 2,
+    "notes": "2-hop, class-anchor=Person, city filter via address chain"
+  },
+  {
+    "id": "FS_C02",
+    "few_shot_type": "count_persons_by_address",
+    "question_type": "count",
+    "question": "How many persons live in households at the address 5 Rue Agdal Rabat?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which household is linked to the address 5 Rue Agdal Rabat?",
+        "entities": [
+          "address_5_rue_agdal_rabat"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "COUNT how many distinct persons are members of this household.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target ihouse:isMemberOfHousehold ?h1 .\n  ?h1 icontact:hasAddress covid:address_5_rue_agdal_rabat .\n}",
+    "answer": 8,
+    "num_hops": 2,
+    "notes": "2-hop, anchor=specific address URI, inverse direction: ?target -> hh -> address"
+  },
+  {
+    "id": "FS_C03",
+    "few_shot_type": "count_class_by_city",
+    "question_type": "count",
+    "question": "How many senior persons live in Tangier?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons are senior persons?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Tangier?",
+        "entities": [
+          "Tangier"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target a covid:SeniorPerson .\n  ?target ihouse:isMemberOfHousehold ?h1 .\n  ?h1 icontact:hasAddress ?h2 .\n  ?h2 icontact:hasCity covid:Tangier .\n}",
+    "answer": 36,
+    "num_hops": 3,
+    "notes": "3-hop, inferred class SeniorPerson, city filter Tangier"
+  },
+  {
+    "id": "FS_C04",
+    "few_shot_type": "count_class_by_city",
+    "question_type": "count",
+    "question": "How many super spreaders live in Casablanca?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons are super spreaders?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Casablanca?",
+        "entities": [
+          "Casablanca"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target a covid:SuperSpreader .\n  ?target ihouse:isMemberOfHousehold ?h1 .\n  ?h1 icontact:hasAddress ?h2 .\n  ?h2 icontact:hasCity covid:Casablanca .\n}",
+    "answer": 3,
+    "num_hops": 3,
+    "notes": "3-hop, inferred class SuperSpreader, city filter Casablanca"
+  },
+  {
+    "id": "FS_C05",
+    "few_shot_type": "count_state_by_city",
+    "question_type": "count",
+    "question": "How many persons in InfectedState live in Casablanca?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons are in InfectedState?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Casablanca?",
+        "entities": [
+          "Casablanca"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasState ?h1 .\n  ?h1 a covid:InfectedState .\n  ?target ihouse:isMemberOfHousehold ?h2 .\n  ?h2 icontact:hasAddress ?h3 .\n  ?h3 icontact:hasCity covid:Casablanca .\n}",
+    "answer": 34,
+    "num_hops": 3,
+    "notes": "3-hop, state class InfectedState, city filter Casablanca; ?target appears in two triple groups"
+  },
+  {
+    "id": "FS_C06",
+    "few_shot_type": "count_state_by_city",
+    "question_type": "count",
+    "question": "How many asymptomatic infected persons live in Rabat?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons have an InfectedStateAsymptomatic?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Rabat?",
+        "entities": [
+          "Rabat"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasState ?h1 .\n  ?h1 a covid:InfectedStateAsymptomatic .\n  ?target ihouse:isMemberOfHousehold ?h2 .\n  ?h2 icontact:hasAddress ?h3 .\n  ?h3 icontact:hasCity covid:Rabat .\n}",
+    "answer": 25,
+    "num_hops": 3,
+    "notes": "3-hop, state subclass InfectedStateAsymptomatic, city filter Rabat"
+  },
+  {
+    "id": "FS_C07",
+    "few_shot_type": "count_vaccinated_by_year_city",
+    "question_type": "count",
+    "question": "How many persons living in Rabat were vaccinated in 2021?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons were vaccinated in 2021?",
+        "entities": [
+          "2021"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Rabat?",
+        "entities": [
+          "Rabat"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasBeenVaccinated ?h1 .\n  ?h1 activity:beginOf ?h2 .\n  ?h2 time:inXSDDate ?date .\n  ?target ihouse:isMemberOfHousehold ?h3 .\n  ?h3 icontact:hasAddress ?h4 .\n  ?h4 icontact:hasCity covid:Rabat .\n  FILTER(SUBSTR(STR(?date), 1, 4) = \"2021\")\n}",
+    "answer": 48,
+    "num_hops": 4,
+    "notes": "4-hop, vaccination date chain + city filter, year as literal FILTER"
+  },
+  {
+    "id": "FS_C08",
+    "few_shot_type": "count_tested_by_year_city",
+    "question_type": "count",
+    "question": "How many persons living in Tangier had a COVID-19 test in 2021?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons had a COVID-19 test in 2021?",
+        "entities": [
+          "2021"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these persons live in Tangier?",
+        "entities": [
+          "Tangier"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasCovidTest ?h1 .\n  ?h1 activity:beginOf ?h2 .\n  ?h2 time:inXSDDate ?date .\n  ?target ihouse:isMemberOfHousehold ?h3 .\n  ?h3 icontact:hasAddress ?h4 .\n  ?h4 icontact:hasCity covid:Tangier .\n  FILTER(SUBSTR(STR(?date), 1, 4) = \"2021\")\n}",
+    "answer": 101,
+    "num_hops": 4,
+    "notes": "4-hop, covid test date chain + city filter, year as literal FILTER"
+  },
+  {
+    "id": "FS_C09",
+    "few_shot_type": "count_contacted_by_class",
+    "question_type": "count",
+    "question": "How many distinct persons were contacted by super spreaders?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons are super spreaders?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which contact events did these super spreaders have?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons were contacted in these events.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?ss a covid:SuperSpreader .\n  ?ss covid:hasContact ?h1 .\n  ?h1 covid:hasContactWith ?target .\n}",
+    "answer": 98,
+    "num_hops": 3,
+    "notes": "3-hop, inferred class SuperSpreader, contact chain, no household needed"
+  },
+  {
+    "id": "FS_C10",
+    "few_shot_type": "count_infections_by_year",
+    "question_type": "count",
+    "question": "How many persons had a COVID-19 infection that started in 2021?",
+    "sub_questions": [
+      {
+        "sq_id": 1,
+        "text": "Which persons are in InfectedState?",
+        "entities": [],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 2,
+        "text": "Which of these infections started in 2021?",
+        "entities": [
+          "2021"
+        ],
+        "question_type": "intermediate"
+      },
+      {
+        "sq_id": 3,
+        "text": "COUNT how many distinct persons remain.",
+        "entities": [],
+        "question_type": "count"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasState ?h1 .\n  ?h1 a covid:InfectedState ;\n      time:hasTime ?h2 .\n  ?h2 covid:hasBeginningInfection ?h3 .\n  ?h3 time:inXSDDate ?date .\n  FILTER(SUBSTR(STR(?date), 1, 4) = \"2021\")\n}",
+    "answer": 11,
+    "num_hops": 4,
+    "notes": "4-hop, InfectedState + infection date chain, year as literal FILTER"
+  },
+  {
+    "id": "FS_COUNT_CLASS_CITY",
+    "few_shot_type": "count_class_by_city",
+    "question": "How many super spreaders live in Casablanca?",
+    "type_constraints": [
+      {
+        "class_uri": "http://ontology.eil.utoronto.ca/icity/COVID#SuperSpreader",
+        "class_label": "super spreader"
+      }
+    ],
+    "retained_chain": [
+      {
+        "hop": 1,
+        "property_uri": "http://ontology.eil.utoronto.ca/icity/Household/isMemberOfHousehold",
+        "direction": "outgoing",
+        "verbalization": "person is member of household Household X"
+      },
+      {
+        "hop": 2,
+        "property_uri": "http://ontology.eil.utoronto.ca/icontact.owl#hasAddress",
+        "direction": "outgoing",
+        "verbalization": "Household X has address Address Y"
+      },
+      {
+        "hop": 3,
+        "property_uri": "http://ontology.eil.utoronto.ca/icontact.owl#hasCity",
+        "direction": "outgoing",
+        "verbalization": "Address Y has city Casablanca"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target a covid:SuperSpreader .\n  ?target ihouse:isMemberOfHousehold ?h1 .\n  ?h1 icontact:hasAddress ?h2 .\n  ?h2 icontact:hasCity covid:Casablanca .\n}",
+    "answer": 3
+  },
+  {
+    "id": "FS_COUNT_HEALTHSTATE_CITY",
+    "few_shot_type": "count_state_by_city",
+    "question": "How many persons in InfectedState live in Casablanca?",
+    "type_constraints": [
+      {
+        "class_uri": "http://ontology.eil.utoronto.ca/icity/COVID#InfectedState",
+        "class_label": "infected state"
+      }
+    ],
+    "retained_chain": [
+      {
+        "hop": 1,
+        "property_uri": "http://ontology.eil.utoronto.ca/icity/Household/isMemberOfHousehold",
+        "direction": "outgoing",
+        "verbalization": "person is member of household Household X"
+      },
+      {
+        "hop": 2,
+        "property_uri": "http://ontology.eil.utoronto.ca/icontact.owl#hasAddress",
+        "direction": "outgoing",
+        "verbalization": "Household X has address Address Y"
+      },
+      {
+        "hop": 3,
+        "property_uri": "http://ontology.eil.utoronto.ca/icontact.owl#hasCity",
+        "direction": "outgoing",
+        "verbalization": "Address Y has city Casablanca"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?target covid:hasState ?h1 .\n  ?h1 a covid:InfectedState .\n  ?target ihouse:isMemberOfHousehold ?h2 .\n  ?h2 icontact:hasAddress ?h3 .\n  ?h3 icontact:hasCity covid:Casablanca .\n}",
+    "answer": 34
+  },
+  {
+    "id": "FS_COUNT_CLASS_CONTACT",
+    "few_shot_type": "count_contacted_by_class",
+    "question": "How many distinct persons were contacted by super spreaders?",
+    "type_constraints": [
+      {
+        "class_uri": "http://ontology.eil.utoronto.ca/icity/COVID#SuperSpreader",
+        "class_label": "super spreader"
+      }
+    ],
+    "retained_chain": [
+      {
+        "hop": 1,
+        "property_uri": "http://ontology.eil.utoronto.ca/icity/COVID#hasContact",
+        "direction": "outgoing",
+        "verbalization": "super spreader has contact Contact X"
+      },
+      {
+        "hop": 2,
+        "property_uri": "http://ontology.eil.utoronto.ca/icity/COVID#hasContactWith",
+        "direction": "outgoing",
+        "verbalization": "Contact X has contact with Person Y"
+      }
+    ],
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nSELECT (COUNT(DISTINCT ?target) AS ?count) WHERE {\n  ?ss a covid:SuperSpreader .\n  ?ss covid:hasContact ?h1 .\n  ?h1 covid:hasContactWith ?target .\n}",
+    "answer": 98
+  }
+]

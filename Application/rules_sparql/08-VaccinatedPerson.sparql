@@ -1,0 +1,16 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+PREFIX codo:  <https://w3id.org/codo#>
+
+INSERT {
+  ?person rdf:type covid:VaccinatedPerson .
+}
+WHERE {
+  ?person covid:hasBeenVaccinated ?v .
+  ?v rdf:type covid:Vaccination .
+  ?person codo:isVaccinatedWith ?vac .
+  ?vac rdf:type codo:COVID19-Vaccine .
+  ?person codo:vaccinationStatus ?shot .
+  ?shot rdf:type codo:VaccineShot .
+  FILTER NOT EXISTS { ?person a covid:VaccinatedPerson }
+}

@@ -1,0 +1,653 @@
+[
+  {
+    "name": "address",
+    "description": "Postal address attached to a Household: street, building number, city, postal code, country, unit number. The hasAddress edge is ALWAYS carried by the Household (never by a Person). To answer an address-related question about a named Person, you MUST first bridge from the Person to her Household via icity-household:isMemberOfHousehold, then read the Address node from the Household. The Address node carries the literal street/postalCode/building/unit values and points to a named individual for city and country. Full chain: Person -> isMemberOfHousehold -> Household -> hasAddress -> Address -> hasStreet/hasCity/...",
+    "keywords": [
+      "address",
+      "street",
+      "building",
+      "postal",
+      "zip",
+      "city",
+      "country",
+      "unit",
+      "live",
+      "lives",
+      "where",
+      "located",
+      "location",
+      "reside",
+      "resides",
+      "residence"
+    ],
+    "classes": [
+      "gci-shelters-owl:Household",
+      "<http://ontology.eil.utoronto.ca/icity/Contact/Address>"
+    ],
+    "named_individuals": [
+      "covid:Casablanca",
+      "covid:Rabat",
+      "covid:Tangier",
+      "covid:Morocco"
+    ],
+    "properties": [
+      {
+        "predicate": "icity-household:isMemberOfHousehold",
+        "domain": "person:Person",
+        "range": "gci-shelters-owl:Household"
+      },
+      {
+        "predicate": "icontact-owl:hasAddress",
+        "domain": "gci-shelters-owl:Household",
+        "range": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>"
+      },
+      {
+        "predicate": "icontact-owl:hasStreet",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "xsd:string"
+      },
+      {
+        "predicate": "icontact-owl:hasBuilding",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "xsd:string"
+      },
+      {
+        "predicate": "icontact-owl:hasPostalCode",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "xsd:string"
+      },
+      {
+        "predicate": "icontact-owl:hasCity",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "named-individual"
+      },
+      {
+        "predicate": "icontact-owl:hasCountry",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "named-individual"
+      },
+      {
+        "predicate": "icontact-owl:hasUnitNumber",
+        "domain": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+        "range": "xsd:string"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "AddressPattern",
+      "node_class": "<http://ontology.eil.utoronto.ca/icity/Contact/Address>",
+      "anchor_property": "icity-household:isMemberOfHousehold",
+      "properties": [
+        "icity-household:isMemberOfHousehold",
+        "icontact-owl:hasAddress",
+        "icontact-owl:hasStreet",
+        "icontact-owl:hasBuilding",
+        "icontact-owl:hasPostalCode",
+        "icontact-owl:hasCity",
+        "icontact-owl:hasCountry",
+        "icontact-owl:hasUnitNumber"
+      ],
+      "trigger_keywords": [
+        "address",
+        "street",
+        "building",
+        "postal",
+        "zip",
+        "city",
+        "country",
+        "unit",
+        "live",
+        "lives",
+        "located",
+        "location",
+        "reside",
+        "resides",
+        "residence"
+      ],
+      "description": "Address is reached only via Household: Person -> isMemberOfHousehold -> Household -> hasAddress -> Address. Never attach hasAddress directly to Person. Read literals (street, postalCode, building, unit) and named individuals (city, country) from the Address node.",
+      "sparql_snippet": "?subject icity-household:isMemberOfHousehold ?household .\n?household icontact-owl:hasAddress ?address .\n?address icontact-owl:hasStreet ?street .\n?address icontact-owl:hasBuilding ?building .\n?address icontact-owl:hasPostalCode ?postalCode .\n?address icontact-owl:hasCity ?city .\n?address icontact-owl:hasCountry ?country .\n?address icontact-owl:hasUnitNumber ?unit ."
+    }
+  },
+  {
+    "name": "person_identity",
+    "description": "Identity attributes of a Person. Birth date is reified through a time:Instant node carrying time:inXSDDate. Age is reified through a 4-hop chain: person:hasAge -> OM:Duration -> OM:hasValue -> OM:Measure -> iso21972:hasNumericalValue (xsd:integer). Both intermediate nodes (Duration, Measure) carry rdfs:label (e.g. 'Age 62 years', 'Age measure 62'). Sex points to a named individual (person:male or person:female). Identity-document via hasPersonID. Label via rdfs:label.",
+    "keywords": [
+      "birth",
+      "born",
+      "birthday",
+      "birthdate",
+      "age",
+      "old",
+      "sex",
+      "gender",
+      "male",
+      "female",
+      "name",
+      "called",
+      "id",
+      "identity",
+      "driver",
+      "license",
+      "licensed",
+      "driving"
+    ],
+    "classes": [
+      "person:Person",
+      "person:PersonPD",
+      "time:Instant",
+      "OM:Measure",
+      "OM:Duration"
+    ],
+    "named_individuals": [
+      "person:male",
+      "person:female"
+    ],
+    "properties": [
+      {
+        "predicate": "schema1:birthDate",
+        "domain": "person:Person",
+        "range": "time:Instant"
+      },
+      {
+        "predicate": "time:inXSDDate",
+        "domain": "time:Instant",
+        "range": "xsd:date"
+      },
+      {
+        "predicate": "person:hasSex",
+        "domain": "person:Person",
+        "range": "named-individual"
+      },
+      {
+        "predicate": "person:hasAge",
+        "domain": "person:Person",
+        "range": "OM:Duration"
+      },
+      {
+        "predicate": "OM:hasValue",
+        "domain": "OM:Duration",
+        "range": "OM:Measure"
+      },
+      {
+        "predicate": "iso21972:hasNumericalValue",
+        "domain": "OM:Measure",
+        "range": "xsd:integer"
+      },
+      {
+        "predicate": "rdfs:label",
+        "domain": "person:Person",
+        "range": "xsd:string"
+      },
+      {
+        "predicate": "person:isLicensedDriver",
+        "domain": "person:Person",
+        "range": "xsd:boolean"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "PersonIdentityPattern",
+      "node_class": "time:Instant",
+      "anchor_property": "schema1:birthDate",
+      "properties": [
+        "schema1:birthDate",
+        "time:inXSDDate",
+        "person:hasAge",
+        "OM:hasValue",
+        "iso21972:hasNumericalValue",
+        "person:hasSex",
+        "rdfs:label",
+        "person:isLicensedDriver"
+      ],
+      "trigger_keywords": [
+        "age",
+        "old",
+        "birth",
+        "born",
+        "birthday",
+        "birthdate"
+      ],
+      "description": "Birth date is reified: Person -> schema1:birthDate -> time:Instant -> time:inXSDDate. Age is reified: Person -> person:hasAge -> OM:Duration -> OM:hasValue -> OM:Measure -> iso21972:hasNumericalValue. Sex and license are direct on Person.",
+      "sparql_snippet": "?subject schema1:birthDate ?birthInstant .\n?birthInstant time:inXSDDate ?birthDate .\n?subject person:hasAge ?duration .\n?duration OM:hasValue ?measure .\n?measure iso21972:hasNumericalValue ?ageValue .\n?subject person:hasSex ?sex .\n?subject rdfs:label ?label .\n?subject person:isLicensedDriver ?licensed ."
+    }
+  },
+  {
+    "name": "household_membership",
+    "description": "Membership relation Person -> Household via icity-household:isMemberOfHousehold. Used as a BRIDGE whenever a question about a named Person targets an attribute that is actually carried by her Household (typically address). Also used directly for explicit membership questions ('who lives with X', 'is X a member of family Y').",
+    "keywords": [
+      "member",
+      "membership",
+      "live with",
+      "household",
+      "family",
+      "live",
+      "lives",
+      "who else"
+    ],
+    "classes": [
+      "person:Person",
+      "gci-shelters-owl:Household"
+    ],
+    "properties": [
+      {
+        "predicate": "icity-household:isMemberOfHousehold",
+        "domain": "person:Person",
+        "range": "gci-shelters-owl:Household"
+      }
+    ]
+  },
+  {
+    "name": "health_state",
+    "description": "Temporal COVID health state of a Person. TWO parallel access patterns exist in the KG: (A) DIRECT — Person carries covid:hasState pointing directly to a NonTerminalState/HealthStateCovid node (e.g. health_state_record_00001). This node carries covid:hasOutcomeTest (Positive/Negative literal) and rdfs:label. (B) REIFIED — A PersonHealthStateCovid (manifestation) node points BACK to the Person via change:manifestationOf, then to the state via covid:hasState, and to the date via change:existsAt. Pattern A is used for simple state queries ('what is the state of X', 'what is the outcome'). Pattern B is used for temporal queries ('what was the state of X on date D'). The state node subclass (covid:InfectedStateAsymptomatic, covid:RecoveredStateSymptomaticWithTest, covid:NonInfectedState, etc.) gives the precise health status.",
+    "keywords": [
+      "state",
+      "infected",
+      "recovered",
+      "non-infected",
+      "healthy",
+      "sick",
+      "ill",
+      "status",
+      "health",
+      "covid",
+      "asymptomatic",
+      "symptomatic",
+      "outcome",
+      "result",
+      "positive",
+      "negative"
+    ],
+    "classes": [
+      "covid:PersonHealthStateCovid",
+      "covid:InfectedState",
+      "covid:InfectedStateAsymptomatic",
+      "covid:InfectedStateSymptomatic",
+      "covid:RecoveredState",
+      "covid:RecoveredStateAsymptomatic",
+      "covid:RecoveredStateSymptomatic",
+      "covid:RecoveredStateAsymptomaticWithTest",
+      "covid:RecoveredStateAsymptomaticWithoutTest",
+      "covid:RecoveredStateSymptomaticWithTest",
+      "covid:RecoveredStateSymptomaticWithoutTest",
+      "covid:NonInfectedState",
+      "person:Person",
+      "time:Instant"
+    ],
+    "properties": [
+      {
+        "predicate": "change:manifestationOf",
+        "domain": "covid:PersonHealthStateCovid",
+        "range": "person:Person"
+      },
+      {
+        "predicate": "covid:hasState",
+        "domain": "covid:PersonHealthStateCovid",
+        "range": "activity:NonTerminalState"
+      },
+      {
+        "predicate": "change:existsAt",
+        "domain": "covid:PersonHealthStateCovid",
+        "range": "time:Instant"
+      },
+      {
+        "predicate": "time:inXSDDate",
+        "domain": "time:Instant",
+        "range": "xsd:date"
+      },
+      {
+        "predicate": "covid:hasState",
+        "domain": "person:Person",
+        "range": "activity:NonTerminalState",
+        "note": "DIRECT path — Person carries hasState directly (parallel to reified path via PersonHealthStateCovid)"
+      },
+      {
+        "predicate": "covid:hasOutcomeTest",
+        "domain": "activity:NonTerminalState",
+        "range": "xsd:string",
+        "note": "Terminal value on the state node — Positive or Negative literal"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "HealthStatePattern",
+      "anchor_property": "covid:hasState",
+      "node_class": "covid:PersonHealthStateCovid",
+      "properties": [
+        "covid:hasState",
+        "covid:hasOutcomeTest",
+        "change:manifestationOf",
+        "change:existsAt",
+        "time:inXSDDate"
+      ],
+      "trigger_keywords": [
+        "state",
+        "infected",
+        "recovered",
+        "non-infected",
+        "healthy"
+      ],
+      "description": "DIRECT path (no date): ?subject covid:hasState ?state . ?state a covid:<StateClass> . Optional ?state covid:hasOutcomeTest \"Positive\"^^xsd:string or \"Negative\"^^xsd:string . REIFIED path (date-constrained): ?manif change:manifestationOf ?subject . ?manif covid:hasState ?state . ?manif change:existsAt ?instant . ?instant time:inXSDDate ?date .",
+      "sparql_snippet": "?subject covid:hasState ?state .\n?state covid:hasOutcomeTest ?outcome .\n?manif change:manifestationOf ?subject .\n?manif covid:hasState ?stateReified .\n?manif change:existsAt ?instant .\n?instant time:inXSDDate ?date ."
+    }
+  },
+  {
+    "name": "covid_test",
+    "description": "COVID test event taken by a Person. The CovidTest activity carries two parallel result properties: covid:hasOutcomeTest returns a literal string value 'Positive' or 'Negative' (xsd:string). Use covid:hasOutcomeTest with literal comparison: ?test covid:hasOutcomeTest \"Positive\"^^xsd:string. They are alternative ways to read the outcome, not a chain. The test date is reached via activity:beginOf -> time:Instant -> time:inXSDDate.",
+    "keywords": [
+      "test",
+      "tested",
+      "positive",
+      "negative",
+      "result",
+      "outcome",
+      "pcr"
+    ],
+    "classes": [
+      "person:Person",
+      "covid:CovidTest",
+      "covid:OutcomeTest",
+      "time:Instant"
+    ],
+    "named_individuals": [
+      "covid:Positive",
+      "covid:Negative"
+    ],
+    "properties": [
+      {
+        "predicate": "covid:hasCovidTest",
+        "domain": "person:Person",
+        "range": "covid:CovidTest"
+      },
+      {
+        "predicate": "covid:hasOutcomeTest",
+        "domain": "covid:CovidTest",
+        "range": "xsd:string"
+      },
+      {
+        "predicate": "activity:beginOf",
+        "domain": "covid:CovidTest",
+        "range": "time:Instant"
+      },
+      {
+        "predicate": "time:inXSDDate",
+        "domain": "time:Instant",
+        "range": "xsd:date"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "CovidTestPattern",
+      "anchor_property": "covid:hasCovidTest",
+      "node_class": "covid:CovidTest",
+      "properties": [
+        "covid:hasCovidTest",
+        "covid:hasOutcomeTest",
+        "activity:beginOf",
+        "time:inXSDDate"
+      ],
+      "trigger_keywords": [
+        "test",
+        "tested",
+        "positive",
+        "negative",
+        "result",
+        "outcome",
+        "pcr"
+      ],
+      "description": "covid:CovidTest is a reified test event node. Traverse from Person via covid:hasCovidTest. Filter outcomes with covid:hasOutcomeTest using XSD string literals \"Positive\"^^xsd:string or \"Negative\"^^xsd:string (never covid:Positive / covid:Negative URI objects). For test date: ?test activity:beginOf ?time . ?time time:inXSDDate ?date .",
+      "sparql_snippet": "?subject covid:hasCovidTest ?test .\n?test covid:hasOutcomeTest ?outcome .\n?test activity:beginOf ?time .\n?time time:inXSDDate ?date ."
+    }
+  },
+  {
+    "name": "vaccination",
+    "description": "Vaccination data for a Person. covid:hasBeenVaccinated points from Person to a Vaccination activity which carries activity:beginOf -> time:Instant for the date. codo:isVaccinatedWith and codo:vaccinationStatus appear in TWO parallel positions in the KG: DIRECTLY on the Person (~421 triples each) AND on the Vaccination activity itself (~420 triples each), both pointing to the same COVID19-Vaccine and VaccineShot individuals respectively. The router should treat both paths as valid: (a) 'Person -> codo:isVaccinatedWith -> Vaccine' (direct, 1 hop) and (b) 'Person -> covid:hasBeenVaccinated -> Vaccination -> codo:isVaccinatedWith -> Vaccine' (mediated, 2 hops). Use the direct route for type-of-vaccine and dose-status questions; use the mediated route when the date is also needed.",
+    "keywords": [
+      "vaccine",
+      "vaccinated",
+      "vaccination",
+      "dose",
+      "shot",
+      "astrazeneca",
+      "covaxin",
+      "pfizer",
+      "moderna",
+      "first",
+      "second",
+      "third",
+      "booster"
+    ],
+    "classes": [
+      "person:Person",
+      "covid:Vaccination",
+      "codo:VaccineShot",
+      "codo:COVID19-Vaccine",
+      "time:Instant"
+    ],
+    "properties": [
+      {
+        "predicate": "covid:hasBeenVaccinated",
+        "domain": "person:Person",
+        "range": "covid:Vaccination"
+      },
+      {
+        "predicate": "codo:isVaccinatedWith",
+        "domain": "person:Person",
+        "range": "codo:COVID19-Vaccine"
+      },
+      {
+        "predicate": "codo:isVaccinatedWith",
+        "domain": "covid:Vaccination",
+        "range": "codo:COVID19-Vaccine"
+      },
+      {
+        "predicate": "codo:vaccinationStatus",
+        "domain": "person:Person",
+        "range": "codo:VaccineShot"
+      },
+      {
+        "predicate": "codo:vaccinationStatus",
+        "domain": "covid:Vaccination",
+        "range": "codo:VaccineShot"
+      },
+      {
+        "predicate": "activity:beginOf",
+        "domain": "covid:Vaccination",
+        "range": "time:Instant"
+      },
+      {
+        "predicate": "time:inXSDDate",
+        "domain": "time:Instant",
+        "range": "xsd:date"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "VaccinationPattern",
+      "anchor_property": "covid:hasBeenVaccinated",
+      "node_class": "covid:Vaccination",
+      "properties": [
+        "covid:hasBeenVaccinated",
+        "codo:isVaccinatedWith",
+        "codo:vaccinationStatus",
+        "activity:beginOf",
+        "time:inXSDDate"
+      ],
+      "trigger_keywords": [
+        "vaccination",
+        "vaccinations",
+        "dose",
+        "doses",
+        "shot",
+        "shots",
+        "first",
+        "second",
+        "third",
+        "booster"
+      ],
+      "description": "covid:Vaccination is a reified event node. Traverse: ?person covid:hasBeenVaccinated ?vacc . Optional vaccine type on the event: ?vacc codo:isVaccinatedWith ?vaccine . Vaccination date: ?vacc activity:beginOf ?time . ?time time:inXSDDate ?date . Direct Person path also exists: ?person codo:isVaccinatedWith ?vaccine .",
+      "sparql_snippet": "?subject covid:hasBeenVaccinated ?vacc .\n?vacc codo:isVaccinatedWith ?vaccine .\n?vacc codo:vaccinationStatus ?shot .\n?vacc activity:beginOf ?time .\n?time time:inXSDDate ?date ."
+    }
+  },
+  {
+    "name": "contact",
+    "description": "Contact event between two Persons. A Person has a ContactPerson node (covid:hasContact); the ContactPerson points to the contacted Person via covid:hasContactWith. The contact date is reached via activity:beginOf -> time:Instant -> time:inXSDDate.",
+    "keywords": [
+      "contact",
+      "met",
+      "meeting",
+      "saw",
+      "encountered",
+      "transmitted",
+      "transmission"
+    ],
+    "classes": [
+      "person:Person",
+      "covid:ContactPerson",
+      "covid:FirstContactPerson",
+      "covid:LastContactPerson",
+      "time:Instant"
+    ],
+    "properties": [
+      {
+        "predicate": "covid:hasContact",
+        "domain": "person:Person",
+        "range": "covid:ContactPerson"
+      },
+      {
+        "predicate": "covid:hasContactWith",
+        "domain": "covid:ContactPerson",
+        "range": "person:Person"
+      },
+      {
+        "predicate": "activity:beginOf",
+        "domain": "covid:ContactPerson",
+        "range": "time:Instant"
+      },
+      {
+        "predicate": "time:inXSDDate",
+        "domain": "time:Instant",
+        "range": "xsd:date"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "ContactPattern",
+      "anchor_property": "covid:hasContact",
+      "node_class": "covid:ContactPerson",
+      "properties": [
+        "covid:hasContact",
+        "covid:hasContactWith",
+        "activity:beginOf",
+        "time:inXSDDate"
+      ],
+      "trigger_keywords": [
+        "contact",
+        "met",
+        "meeting",
+        "saw",
+        "encountered",
+        "transmitted",
+        "transmission"
+      ],
+      "description": "covid:ContactPerson is a reified contact event between persons. Traverse: ?person covid:hasContact ?contact . ?contact covid:hasContactWith ?otherPerson . For contact date: ?contact activity:beginOf ?time . ?time time:inXSDDate ?date . Use anonymous variables for intermediate contact nodes; join branches with a shared variable when the question asks for common contacts.",
+      "sparql_snippet": "?subject covid:hasContact ?contact .\n?contact covid:hasContactWith ?otherPerson .\n?contact activity:beginOf ?time .\n?time time:inXSDDate ?date ."
+    }
+  },
+  {
+    "name": "symptoms",
+    "description": "Symptoms exhibited by a Person, plus an explicit symptom-free flag. codo:hasSymptom points to a Symptom individual whose specific subclass (Cough, Fever, Anxiety, RespiratorySymptom, SkinManifestation, etc.) gives the symptom type. covid:isFreeSymptom is a direct boolean property on the Person indicating she is symptom-free.",
+    "keywords": [
+      "symptom",
+      "symptoms",
+      "cough",
+      "fever",
+      "anxiety",
+      "respiratory",
+      "skin",
+      "manifestation",
+      "symptom-free",
+      "asymptomatic"
+    ],
+    "classes": [
+      "person:Person",
+      "covid:Symptom",
+      "codo:Cough",
+      "codo:Fever",
+      "codo:Anxiety",
+      "codo:RespiratorySymptom",
+      "codo:SkinManifestation",
+      "codo:MostCommonSymptom",
+      "codo:LessCommonSymptom"
+    ],
+    "properties": [
+      {
+        "predicate": "codo:hasSymptom",
+        "domain": "person:Person",
+        "range": "covid:Symptom"
+      },
+      {
+        "predicate": "covid:isFreeSymptom",
+        "domain": "person:Person",
+        "range": "xsd:boolean"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "SymptomPattern",
+      "node_class": "covid:Symptom",
+      "anchor_property": "codo:hasSymptom",
+      "properties": [
+        "codo:hasSymptom",
+        "covid:isFreeSymptom"
+      ],
+      "trigger_keywords": [
+        "cough",
+        "fever",
+        "anxiety",
+        "respiratory",
+        "skin",
+        "manifestation"
+      ],
+      "description": "Symptoms are reified: Person -> codo:hasSymptom -> covid:Symptom (use rdf:type / a with symptom subclass). Symptom-free flag is direct on Person: covid:isFreeSymptom.",
+      "sparql_snippet": "?subject codo:hasSymptom ?symptom .\n?symptom a codo:<SymptomSubclass> .\n?subject covid:isFreeSymptom ?symptomFree ."
+    }
+  },
+  {
+    "name": "inferred_classes",
+    "description": "SWRL-materialised classes a Person can be inferred to belong to. Tested in a single hop with rdf:type. Only the classes with at least one instance in the current KG are listed.",
+    "keywords": [
+      "super-spreader",
+      "super spreader",
+      "superspreader",
+      "at risk",
+      "risk",
+      "breakthrough",
+      "breakthrough infection",
+      "senior",
+      "elderly",
+      "old"
+    ],
+    "classes": [
+      "covid:SuperSpreader",
+      "covid:BreakThroughInfectionPerson",
+      "covid:PersonAtRisk",
+      "covid:SeniorPerson",
+      "person:Person"
+    ],
+    "properties": [
+      {
+        "predicate": "rdf:type",
+        "domain": "person:Person",
+        "range": "owl:Class"
+      }
+    ]
+  },
+  {
+    "name": "core",
+    "description": "Always-included core: rdfs:label on every entity. Note: isMemberOfHousehold lives in the household_membership bundle and is NOT duplicated here; the router must include household_membership whenever a Person-rooted question targets a Household-carried attribute (typically address).",
+    "keywords": [],
+    "classes": [
+      "owl:Thing"
+    ],
+    "properties": [
+      {
+        "predicate": "rdfs:label",
+        "domain": "owl:Thing",
+        "range": "xsd:string"
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "FS01",
+    "few_shot_type": "address",
+    "question": "What is the address of the household that Adam Alaoui belongs to?",
+    "sparql": "PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/Person/person_adam_alaoui_3> ihouse:isMemberOfHousehold ?hop1_tail .\n  ?hop1_tail icontact:hasAddress ?hop2_tail .\n  ?hop2_tail rdfs:label ?answer .\n}",
+    "answer": "22 Avenue Mohammed V Tangier"
+  },
+  {
+    "id": "FS02",
+    "few_shot_type": "address",
+    "question": "What is the address of the household where Amina Alaoui lives?",
+    "sparql": "PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/Person/person_amina_alaoui_3> ihouse:isMemberOfHousehold ?hop1_tail .\n  ?hop1_tail icontact:hasAddress ?hop2_tail .\n  ?hop2_tail rdfs:label ?answer .\n}",
+    "answer": "5 Rue Agdal Rabat"
+  },
+  {
+    "id": "FS03",
+    "few_shot_type": "city",
+    "question": "In which city does Nora Idrissi reside?",
+    "sparql": "PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/Person/person_nora_idrissi_3> ihouse:isMemberOfHousehold ?hop1_tail .\n  ?hop1_tail icontact:hasAddress ?hop2_tail .\n  ?hop2_tail icontact:hasCity ?hop3_tail .\n  ?hop3_tail rdfs:label ?answer .\n}",
+    "answer": "Casablanca"
+  },
+  {
+    "id": "FS04",
+    "few_shot_type": "city",
+    "question": "What is the city of the address linked to the household of Adam Chraibi?",
+    "sparql": "PREFIX person: <http://ontology.eil.utoronto.ca/icity/Person/>\nPREFIX ihouse: <http://ontology.eil.utoronto.ca/icity/Household/>\nPREFIX icontact: <http://ontology.eil.utoronto.ca/icontact.owl#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/Person/person_adam_chraibi_3> ihouse:isMemberOfHousehold ?hop1_tail .\n  ?hop1_tail icontact:hasAddress ?hop2_tail .\n  ?hop2_tail icontact:hasCity ?hop3_tail .\n  ?hop3_tail rdfs:label ?answer .\n}",
+    "answer": "Casablanca"
+  },
+  {
+    "id": "FS05",
+    "few_shot_type": "covid_test_date",
+    "question": "On what date did Anass Idrissi undergo his COVID-19 test?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_anass_idrissi_2> covid:hasCovidTest ?hop1_tail .\n  ?hop1_tail activity:beginOf ?hop2_tail .\n  ?hop2_tail time:inXSDDate ?answer .\n}",
+    "answer": "2021-04-18"
+  },
+  {
+    "id": "FS06",
+    "few_shot_type": "covid_test_date",
+    "question": "When was the COVID-19 test of Jalal Idrissi carried out?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_jalal_idrissi_2> covid:hasCovidTest ?hop1_tail .\n  ?hop1_tail activity:beginOf ?hop2_tail .\n  ?hop2_tail time:inXSDDate ?answer .\n}",
+    "answer": "2021-08-03"
+  },
+  {
+    "id": "FS07",
+    "few_shot_type": "vaccination_date",
+    "question": "What is the date on which Imane Idrissi received her COVID-19 vaccination?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_imane_idrissi_2> covid:hasBeenVaccinated ?hop1_tail .\n  ?hop1_tail activity:beginOf ?hop2_tail .\n  ?hop2_tail time:inXSDDate ?answer .\n}",
+    "answer": "2020-12-30"
+  },
+  {
+    "id": "FS08",
+    "few_shot_type": "vaccination_date",
+    "question": "On what date was the vaccination of Rachid Idrissi administered?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX activity: <http://ontology.eil.utoronto.ca/icity/Activity/>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_rachid_idrissi_2> covid:hasBeenVaccinated ?hop1_tail .\n  ?hop1_tail activity:beginOf ?hop2_tail .\n  ?hop2_tail time:inXSDDate ?answer .\n}",
+    "answer": "2021-02-16"
+  },
+  {
+    "id": "FS09",
+    "few_shot_type": "infection_date",
+    "question": "What is the date on which the infection of Ikram Chraibi began?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_ikram_chraibi_2> covid:hasState ?hop1_tail .\n  ?hop1_tail a covid:InfectedState ;\n             time:hasTime ?hop2_tail .\n  ?hop2_tail covid:hasBeginningInfection ?hop3_tail .\n  ?hop3_tail time:inXSDDate ?answer .\n}",
+    "answer": "2021-11-28"
+  },
+  {
+    "id": "FS10",
+    "few_shot_type": "infection_date",
+    "question": "When did the COVID-19 infection of Anass Chraibi start?",
+    "sparql": "PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>\nPREFIX time: <http://www.w3.org/2006/time#>\nSELECT ?answer WHERE {\n  <http://ontology.eil.utoronto.ca/icity/COVID#person_anass_chraibi_2> covid:hasState ?hop1_tail .\n  ?hop1_tail a covid:InfectedState ;\n             time:hasTime ?hop2_tail .\n  ?hop2_tail covid:hasBeginningInfection ?hop3_tail .\n  ?hop3_tail time:inXSDDate ?answer .\n}",
+    "answer": "2021-08-18"
+  }
+]

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgqa-decomposer"
+version = "0.1.0"
+description = "Schema-aware question decomposition for COVID-19 KGQA."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "rdflib",
+  "openai",
+  "sentence-transformers",
+  "pydantic",
+  "pytest",
+  "python-dotenv",
+]
+
+[tool.setuptools]
+packages = ["kgqa_decomposer"]
+

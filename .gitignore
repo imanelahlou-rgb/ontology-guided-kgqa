@@ -1,0 +1,16 @@
+# Secrets
+.env
+set_env.bat
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv*/
+# Vector index (about 860 MB, rebuilt with offline Process B)
+System/chroma_kgqa_persistent_fresh/
+# Run outputs
+logs/
+System/logs/
+System/traces/
+System/eval/outputs/

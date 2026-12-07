@@ -1,0 +1,51 @@
+@prefix covid: <http://ontology.eil.utoronto.ca/icity/COVID#> .
+@prefix person: <http://ontology.eil.utoronto.ca/icity/Person/> .
+@prefix icity-household: <http://ontology.eil.utoronto.ca/icity/Household/> .
+@prefix gci-shelters-owl: <http://ontology.eil.utoronto.ca/GCI/Shelters/GCI-Shelters.owl#> .
+@prefix icontact-owl: <http://ontology.eil.utoronto.ca/icontact.owl#> .
+@prefix schema1: <http://schema.org/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+icontact-owl:hasAddress a rdf:Property ;
+  rdfs:domain gci-shelters-owl:Household ;
+  rdfs:range icontact-owl:Address .
+icontact-owl:hasStreet a rdf:Property ;
+  rdfs:domain icontact-owl:Address ;
+  rdfs:range xsd:string .
+schema1:birthDate a rdf:Property ;
+  rdfs:domain person:Person ;
+  rdfs:range time:Instant .
+time:inXSDDate a rdf:Property ;
+  rdfs:domain time:Instant ;
+  rdfs:range xsd:date .
+icity-household:isMemberOfHousehold a rdf:Property ;
+  rdfs:domain person:Person ;
+  rdfs:range gci-shelters-owl:Household .
+rdfs:label a rdf:Property .
+
+gci-shelters-owl:Household a owl:Class .
+icontact-owl:Address a owl:Class .
+person:Person a owl:Class .
+time:Instant a owl:Class .
+covid:Casablanca a owl:NamedIndividual .
+covid:Morocco a owl:NamedIndividual .
+
+gci-shelters-owl:household_family_0018 a gci-shelters-owl:Household ;
+  rdfs:label "household family 0018" ;
+  icontact-owl:hasAddress icontact-owl:address_0018 .
+icontact-owl:address_0018 a icontact-owl:Address ;
+  icontact-owl:hasStreet "Palm Street" ;
+  icontact-owl:hasBuilding "42" ;
+  icontact-owl:hasCity covid:Casablanca ;
+  icontact-owl:hasCountry covid:Morocco .
+covid:person_adam_qadiri a person:Person ;
+  rdfs:label "Adam Qadiri" ;
+  icity-household:isMemberOfHousehold gci-shelters-owl:household_family_0018 ;
+  schema1:birthDate time:instant_adam_birth .
+time:instant_adam_birth a time:Instant ;
+  time:inXSDDate "1985-05-10"^^xsd:date .
+

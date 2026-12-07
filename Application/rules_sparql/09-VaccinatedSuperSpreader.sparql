@@ -1,0 +1,11 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX covid: <http://ontology.eil.utoronto.ca/icity/COVID#>
+
+INSERT {
+  ?person rdf:type covid:VaccinatedSuperSpreader .
+}
+WHERE {
+  ?person rdf:type covid:VaccinatedPerson .
+  ?person rdf:type covid:SuperSpreader .
+  FILTER NOT EXISTS { ?person a covid:VaccinatedSuperSpreader }
+}

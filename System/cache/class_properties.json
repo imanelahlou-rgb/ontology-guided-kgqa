@@ -1,0 +1,65 @@
+{
+  "http://ontology.eil.utoronto.ca/icity/COVID#CovidDeath": {
+    "computed_at": "2026-12-02T16:45:46Z",
+    "incoming": [
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasNextState"
+    ],
+    "ontology_hash": "d7a9e72e42e328ca48e6f04e8df60a390412fd4da45fe155135cd749f91140c5",
+    "outgoing": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label"
+    ]
+  },
+  "http://ontology.eil.utoronto.ca/icity/COVID#VaccinatedPerson": {
+    "computed_at": "2026-12-04T09:27:24Z",
+    "incoming": [
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasContactWith",
+      "http://ontology.eil.utoronto.ca/icity/Change/manifestationOf"
+    ],
+    "ontology_hash": "d7a9e72e42e328ca48e6f04e8df60a390412fd4da45fe155135cd749f91140c5",
+    "outgoing": [
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasBeenVaccinated",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasContact",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasCovidTest",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasState",
+      "http://ontology.eil.utoronto.ca/icity/COVID#isFreeSymptom",
+      "http://ontology.eil.utoronto.ca/icity/Change/manifestationOf",
+      "http://ontology.eil.utoronto.ca/icity/Household/isMemberOfHousehold",
+      "http://ontology.eil.utoronto.ca/icity/Person/hasAge",
+      "http://ontology.eil.utoronto.ca/icity/Person/hasSex",
+      "http://ontology.eil.utoronto.ca/icity/Person/isLicensedDriver",
+      "http://schema.org/birthDate",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label",
+      "https://w3id.org/codo#hasSymptom",
+      "https://w3id.org/codo#isVaccinatedWith",
+      "https://w3id.org/codo#vaccinationStatus"
+    ]
+  },
+  "http://ontology.eil.utoronto.ca/icity/Person/Person": {
+    "computed_at": "2026-12-03T20:00:56Z",
+    "incoming": [
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasContactWith",
+      "http://ontology.eil.utoronto.ca/icity/Change/manifestationOf"
+    ],
+    "ontology_hash": "d7a9e72e42e328ca48e6f04e8df60a390412fd4da45fe155135cd749f91140c5",
+    "outgoing": [
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasBeenVaccinated",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasContact",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasCovidTest",
+      "http://ontology.eil.utoronto.ca/icity/COVID#hasState",
+      "http://ontology.eil.utoronto.ca/icity/COVID#isFreeSymptom",
+      "http://ontology.eil.utoronto.ca/icity/Change/manifestationOf",
+      "http://ontology.eil.utoronto.ca/icity/Household/isMemberOfHousehold",
+      "http://ontology.eil.utoronto.ca/icity/Person/hasAge",
+      "http://ontology.eil.utoronto.ca/icity/Person/hasSex",
+      "http://ontology.eil.utoronto.ca/icity/Person/isLicensedDriver",
+      "http://schema.org/birthDate",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label",
+      "https://w3id.org/codo#hasSymptom",
+      "https://w3id.org/codo#isVaccinatedWith",
+      "https://w3id.org/codo#vaccinationStatus"
+    ]
+  }
+}

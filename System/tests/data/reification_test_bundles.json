@@ -1,0 +1,41 @@
+[
+  {
+    "name": "observation_fixture",
+    "description": "Test-only bundle for codo:Observation reification.",
+    "properties": [
+      {
+        "predicate": "codo:hasObservation",
+        "domain": "person:Person",
+        "range": "codo:Observation"
+      },
+      {
+        "predicate": "codo:hasPatient",
+        "domain": "codo:Observation",
+        "range": "person:Person"
+      },
+      {
+        "predicate": "codo:observedProperty",
+        "domain": "codo:Observation",
+        "range": "owl:Thing"
+      },
+      {
+        "predicate": "codo:observedValue",
+        "domain": "codo:Observation",
+        "range": "owl:Thing"
+      }
+    ],
+    "reification_pattern": {
+      "pattern_name": "ObservationPattern",
+      "node_class": "codo:Observation",
+      "anchor_property": "codo:hasObservation",
+      "properties": [
+        "codo:hasObservation",
+        "codo:hasPatient",
+        "codo:observedProperty",
+        "codo:observedValue"
+      ],
+      "description": "codo:Observation is a reified class. Traverse: ?subject codo:hasObservation ?obs ; codo:hasPatient ?subject ; codo:observedProperty ?predicate ; codo:observedValue ?object .",
+      "sparql_snippet": "?subject codo:hasObservation ?obs .\n?obs a codo:Observation .\n?obs codo:hasPatient ?subject .\n?obs codo:observedProperty ?predicate .\n?obs codo:observedValue ?object ."
+    }
+  }
+]
