@@ -1,5 +1,7 @@
 # Ontology-Guided KGQA
 
+Imane Lahlou, Megan Katsumi, Mark S. Fox
+
 Ontology-guided question answering over a knowledge graph (KG) with a large language model (LLM), without fine-tuning.
 A question in natural language is routed to one of four pipelines, its entities are linked to the KG, a context is
 built from the KG and the ontology, and the LLM generates a SPARQL query that is validated, repaired if needed and

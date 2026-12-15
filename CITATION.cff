@@ -5,6 +5,10 @@ type: software
 authors:
   - family-names: Lahlou
     given-names: Imane
+  - family-names: Katsumi
+    given-names: Megan
+  - family-names: Fox
+    given-names: Mark S.
 repository-code: "https://github.com/imanelahlou-rgb/ontology-guided-kgqa"
 license: AGPL-3.0-only
 date-released: "2026-12-07"
