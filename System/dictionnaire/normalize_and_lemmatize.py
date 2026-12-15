@@ -15,7 +15,7 @@ LOGGER = logging.getLogger("step4")
 ROOT_DIR = Path(__file__).resolve().parents[2]
 STEP3_PATH = ROOT_DIR / "System" / "dictionnaire" / "kg_dict_step3_llm.jsonl"
 FINAL_PATH = ROOT_DIR / "System" / "dictionnaire" / "kg_dictionary.jsonl"
-WHITELIST_PATH = Path(r"C:\Users\DELL\Desktop\Systeme_QAbased_on_KG\NL and SPARQL template\kgqa_whitelist.py")
+WHITELIST_PATH = ROOT_DIR / "NL and SPARQL template" / "kgqa_whitelist.py"
 SOURCE_PRIORITY = {"label": 3, "dataset": 2, "llm": 1}
 
 spec = importlib.util.spec_from_file_location("kgqa_whitelist", WHITELIST_PATH)

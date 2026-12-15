@@ -18,7 +18,7 @@ STEP1_PATH = ROOT_DIR / "System" / "dictionnaire" / "kg_dict_step1_kg.jsonl"
 STEP2_PATH = ROOT_DIR / "System" / "dictionnaire" / "kg_dict_step2_dataset.jsonl"
 DATASET_1_PATH = ROOT_DIR / "NL and SPARQL template" / "eval_set_1.jsonl"
 DATASET_2_PATH = ROOT_DIR / "NL and SPARQL template" / "eval_set_2.jsonl"
-WHITELIST_PATH = Path(r"C:\Users\DELL\Desktop\Systeme_QAbased_on_KG\NL and SPARQL template\kgqa_whitelist.py")
+WHITELIST_PATH = ROOT_DIR / "NL and SPARQL template" / "kgqa_whitelist.py"
 
 spec = importlib.util.spec_from_file_location("kgqa_whitelist", WHITELIST_PATH)
 if spec is None or spec.loader is None:

@@ -146,7 +146,8 @@ are not part of this repository (`test_city_fixes_v1.py`, `test_generation_fixes
 
 ## Citation
 
-[TODO: reference of the article once published]
+The article describing this framework is under review. Until it is published, please cite this repository
+(see [CITATION.cff](CITATION.cff); GitHub shows a "Cite this repository" button).
 
 ## License
 

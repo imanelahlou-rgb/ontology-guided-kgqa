@@ -8,6 +8,14 @@ file (files over 50 MB and the vector index files are not hashed; the vector ind
 
 - `README.md`, `answer_question.py`, `requirements.txt`, `.env.example`, `.gitignore`, `MANIFEST.md`, `extras/README.md`, `LICENSE` (AGPL-3.0 text)
 
+## Files changed after the copy
+
+- 2026-12-15: `System/dictionnaire/build_dict_from_kg.py`, `enrich_dict_from_dataset.py`, `enrich_dict_from_llm.py`,
+  `normalize_and_lemmatize.py`: the absolute path of the whitelist on the authors' computer was replaced by a path
+  relative to the repository root (`NL and SPARQL template/kgqa_whitelist.py`). No other change. The hashes below
+  are those of the original files.
+- 2026-12-15: `CITATION.cff` added.
+
 ## Copied files
 
 | Path | Original path | Size (bytes) | SHA-256 |

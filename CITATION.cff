@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Ontology-Guided KGQA: ontology-guided question answering over knowledge graphs with large language models"
+type: software
+authors:
+  - family-names: Lahlou
+    given-names: Imane
+repository-code: "https://github.com/imanelahlou-rgb/ontology-guided-kgqa"
+license: AGPL-3.0-only
+date-released: "2026-12-07"
+keywords:
+  - knowledge graph question answering
+  - ontology
+  - large language models
+  - SPARQL
+  - hallucination
