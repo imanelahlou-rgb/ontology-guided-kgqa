@@ -7,6 +7,8 @@ executed on the KG. The answer is the result of the query, not a free-text answe
 
 This repository contains the code and data used in the article. The case study is a COVID-19 ontology and its
 knowledge graph (persons, households, health states, COVID-19 tests, vaccination, contacts).
+All persons and personal attributes of the knowledge graph (names, birth dates, addresses, health records) are
+synthetic: they were generated for this study and do not describe real people.
 
 | Pipeline | Question type | Example |
 |---|---|---|
